@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>অ্যাডমিন প্যানেল — শহীদ স্মৃতি উচ্চ বিদ্যালয়, পাবনা</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Admin Login Overlay -->
+  <div id="loginOverlay">
+    <div class="card" style="max-width:420px;width:92%">
+      <div class="logo" style="margin-bottom:12px">
+        <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#60a5fa"/>
+      <stop offset="1" stop-color="#22c55e"/>
+    </linearGradient>
+  </defs>
+  <rect x="6" y="8" width="52" height="44" rx="6" fill="url(#g)" opacity=".25" stroke="#fff" stroke-width="1.5"/>
+  <path d="M16 44V20l16-8 16 8v24" fill="#ffffff22" stroke="#fff" stroke-width="1.5"/>
+  <path d="M32 10v10" stroke="#fff" stroke-width="2"/>
+  <circle cx="32" cy="24" r="3" fill="#fff"/>
+  <path d="M12 48h40" stroke="#fff" stroke-width="2"/>
+</svg>
+        <div>
+          <h2>অ্যাডমিন লগইন</h2>
+          <div class="badge">শহীদ স্মৃতি উচ্চ বিদ্যালয়</div>
+        </div>
+      </div>
+      <input type="password" id="loginPassword" placeholder="পাসওয়ার্ড">
+      <button class="btn" id="loginBtn" style="margin-top:10px">লগইন</button>
+      <div id="loginError" class="notice" style="color:#f87171;margin-top:8px;display:none;">ভুল পাসওয়ার্ড!</div>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="card">
+      <div class="header">
+        <div class="logo">
+          <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#60a5fa"/>
+      <stop offset="1" stop-color="#22c55e"/>
+    </linearGradient>
+  </defs>
+  <rect x="6" y="8" width="52" height="44" rx="6" fill="url(#g)" opacity=".25" stroke="#fff" stroke-width="1.5"/>
+  <path d="M16 44V20l16-8 16 8v24" fill="#ffffff22" stroke="#fff" stroke-width="1.5"/>
+  <path d="M32 10v10" stroke="#fff" stroke-width="2"/>
+  <circle cx="32" cy="24" r="3" fill="#fff"/>
+  <path d="M12 48h40" stroke="#fff" stroke-width="2"/>
+</svg>
+          <div>
+            <h1>শহীদ স্মৃতি উচ্চ বিদ্যালয়, পাবনা</h1>
+            <div class="badge">অ্যাডমিন প্যানেল</div>
+          </div>
+        </div>
+        <a class="btn secondary" href="index.html">স্টুডেন্ট পোর্টাল</a>
+      </div>
+
+      <div class="grid grid-3">
+        <div class="grid">
+          <label>সেশন/পরীক্ষা</label>
+          <input id="examName" placeholder="Annual 2025">
+        </div>
+        <div class="grid">
+          <label>ইনস্টিটিউট</label>
+          <input id="institute" value="শহীদ স্মৃতি উচ্চ বিদ্যালয়, পাবনা">
+        </div>
+        <div class="grid">
+          <label>তারিখ</label>
+          <input id="examDate" type="date">
+        </div>
+      </div>
+
+      <hr>
+
+      <div class="grid grid-3">
+        <div class="grid">
+          <label>রোল নম্বর</label>
+          <input id="roll" placeholder="1001">
+        </div>
+        <div class="grid">
+          <label>নাম</label>
+          <input id="name" placeholder="Student Name">
+        </div>
+        <div class="grid">
+          <label>ক্লাস/গ্রেড</label>
+          <input id="klass" placeholder="Class 9">
+        </div>
+      </div>
+
+      <div style="margin-top:12px">
+        <table class="table" id="subjectTable">
+          <thead><tr><th>বিষয়</th><th>নম্বর</th><th class="no-print">অ্যাকশন</th></tr></thead>
+          <tbody></tbody>
+        </table>
+        <div class="no-print" style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap">
+          <button class="btn" id="addRow">নতুন বিষয়</button>
+          <button class="btn ghost" id="calcPreview">প্রিভিউ</button>
+          <button class="btn secondary" id="saveRecord">সেভ</button>
+        </div>
+      </div>
+
+      <hr>
+
+      <div class="grid grid-3 no-print">
+        <div class="grid">
+          <label>ডাটা ইমপোর্ট (CSV/JSON)</label>
+          <input id="fileImport" type="file" accept=".csv,.json">
+        </div>
+        <div class="grid center">
+          <button class="btn" id="importBtn" style="margin-top:22px">ইমপোর্ট</button>
+        </div>
+        <div class="grid center">
+          <button class="btn ghost" id="exportBtn" style="margin-top:22px">এক্সপোর্ট (JSON)</button>
+        </div>
+      </div>
+
+      <div style="margin-top:12px" class="no-print">
+        <label>সেভ হওয়া রেকর্ড</label>
+        <table class="table" id="recordsTable">
+          <thead><tr><th>রোল</th><th>নাম</th><th>পরীক্ষা</th><th>ক্লাস</th><th>তারিখ</th><th>মোট</th><th>অ্যাকশন</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+
+      <div id="preview" class="hidden">
+        <hr>
+        <h2>প্রিভিউ</h2>
+        <div id="previewBody"></div>
+      </div>
+    </div>
+
+    <footer>কপিরাইট শহীদ স্মৃতি উচ্চ বিদ্যালয় ২০২৫ সর্বস্বত্ব সংরক্ষিত।</footer>
+  </div>
+
+  <script src="app.js"></script>
+  <script>
+    App.initAdmin();
+  </script>
+</body>
+</html>

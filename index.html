@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>রেজাল্ট পোর্টাল — শহীদ স্মৃতি উচ্চ বিদ্যালয়, পাবনা</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <div class="card">
+      <div class="header">
+        <div class="logo">
+          <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#60a5fa"/>
+      <stop offset="1" stop-color="#22c55e"/>
+    </linearGradient>
+  </defs>
+  <rect x="6" y="8" width="52" height="44" rx="6" fill="url(#g)" opacity=".25" stroke="#fff" stroke-width="1.5"/>
+  <path d="M16 44V20l16-8 16 8v24" fill="#ffffff22" stroke="#fff" stroke-width="1.5"/>
+  <path d="M32 10v10" stroke="#fff" stroke-width="2"/>
+  <circle cx="32" cy="24" r="3" fill="#fff"/>
+  <path d="M12 48h40" stroke="#fff" stroke-width="2"/>
+</svg>
+          <div>
+            <h1>শহীদ স্মৃতি উচ্চ বিদ্যালয়, পাবনা</h1>
+            <div class="badge">শিক্ষার্থী ভিউ</div>
+          </div>
+        </div>
+        <a class="btn secondary no-print" href="admin.html">অ্যাডমিন প্যানেল</a>
+      </div>
+
+      <div class="grid grid-3">
+        <div class="grid">
+          <label>রোল নম্বর</label>
+          <input id="rollInput" placeholder="উদাহরণ: 1001">
+        </div>
+        <div class="grid">
+          <label>সেশন/পরীক্ষা</label>
+          <select id="examSelect"></select>
+        </div>
+        <div class="grid center">
+          <button class="btn" id="searchBtn" style="margin-top:22px">রেজাল্ট দেখুন</button>
+        </div>
+      </div>
+
+      <hr>
+
+      <div id="resultArea" class="hidden">
+        <div class="header" style="margin-bottom:4px">
+          <div>
+            <h2 id="studentName">Student Name</h2>
+            <div class="notice" id="metaInfo"></div>
+          </div>
+          <div class="tag" id="gradeTag">Grade</div>
+        </div>
+
+        <div class="kpi">
+          <div class="item"><div>মোট নম্বর</div><strong id="totalMarks">0</strong></div>
+          <div class="item"><div>শতকরা</div><strong id="percentage">0%</strong></div>
+          <div class="item"><div>গ্রেড</div><strong id="grade">N/A</strong></div>
+        </div>
+
+        <table class="table" id="marksTable">
+          <thead><tr><th>বিষয়</th><th>নম্বর</th><th>গ্রেড</th></tr></thead>
+          <tbody></tbody>
+        </table>
+
+        <div class="no-print" style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap">
+          <button class="btn" onclick="window.print()">প্রিন্ট</button>
+          <button class="btn ghost" id="downloadPdfBtn">PDF ডাউনলোড</button>
+        </div>
+      </div>
+
+      <div id="notFound" class="hidden notice">দুঃখিত! এই রোলের কোনো ফলাফল পাওয়া যায়নি।</div>
+    </div>
+
+    <footer>কপিরাইট শহীদ স্মৃতি উচ্চ বিদ্যালয় ২০২৫ সর্বস্বত্ব সংরক্ষিত।</footer>
+  </div>
+
+  <script src="app.js"></script>
+  <script>
+    App.initStudent();
+  </script>
+</body>
+</html>
